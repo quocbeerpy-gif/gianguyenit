@@ -35,6 +35,7 @@ main{max-width:1180px;margin:0 auto;padding:14px 12px 40px}
 .st{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}.st div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px}.st b{display:block;font-size:22px;color:var(--pr)}
 .tw{overflow-x:auto;background:var(--card);border:1px solid var(--bd);border-radius:10px}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);font-size:13.5px}.tn{width:40px;height:40px;border-radius:6px;display:grid;place-items:center;background:#e0ecff;font-size:22px;overflow:hidden}.tn img{width:100%;height:100%;object-fit:cover}
 .oc{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:10px}
+.ad{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;max-width:1180px;margin:0 auto 14px;text-align:left}.ad div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;color:var(--tx)}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:20px 12px}footer a{color:var(--pr)}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1c2430;color:#fff;padding:10px 18px;border-radius:99px;z-index:60;display:none;font-size:14px}
 </style></head><body>
@@ -42,7 +43,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:20px 12px}foote
 <div class="sr"><input id="qs" placeholder="Tìm camera, RAM, SSD, laptop…" oninput="q=this.value;view='shop';render()"></div>
 <button class="hb" id="ab" onclick="acctBtn()">👤 Đăng nhập</button><button class="hb" onclick="openCart()">🛒 Giỏ hàng<b id="cc">0</b></button></header>
 <main id="main"></main>
-<footer>© Công ty TNHH TM-DV Gia Nguyễn · Camera · Máy tính · Laptop · Máy in · Photocopy · Server<br><a href="https://www.facebook.com/Camera.MayTinh.laptop.MayIn.Photocopy.server" target="_blank" rel="noopener">Facebook của chúng tôi</a></footer>
+<footer><div class="ad"><div><b>🏢 Trụ sở chính</b><br>01A Lê Thành Phương, Phường 2, TP Tuy Hòa, Phú Yên</div><div><b>🏬 Chi nhánh 2</b><br>QL1A, Khóm 3, Thị trấn Hòa Vinh, Đông Hòa, Phú Yên</div><div><b>🛠️ Bảo hành</b><br>6/7 Trần Hưng Đạo, Phường 4, TP Tuy Hòa, Phú Yên</div><div><b>📞 Liên hệ</b><br>Tel: <a href="tel:02573828456">0257.3828456</a> - <a href="tel:02573556246">0257.3556246</a><br>Phụ trách Kinh doanh Mobile:<br><a href="tel:0904399535">0904.399.535</a> (<a href="https://zalo.me/0904399535" target="_blank" rel="noopener">Zalo</a>) - <a href="tel:0915531179">09.155.311.79</a> (<a href="https://zalo.me/0915531179" target="_blank" rel="noopener">Zalo</a>)</div></div>© Công ty TNHH TM-DV Gia Nguyễn · Camera · Máy tính · Laptop · Máy in · Photocopy · Server<br><a href="https://www.facebook.com/Camera.MayTinh.laptop.MayIn.Photocopy.server" target="_blank" rel="noopener">Facebook của chúng tôi</a></footer>
 <div id="modal" onclick="if(event.target==this)closeM()"></div><div id="drawer"></div><div id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
