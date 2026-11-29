@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Gia Nguyễn – Camera, Máy tính & Linh kiện</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#1c2430;--mut:#6b7684;--bd:#e5e8ec;--pr:#ee4d2d;--pr2:#ff7a45;--ok:#16a34a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111418;--card:#1b2027;--tx:#e8ecf1;--mut:#97a1ae;--bd:#2b323b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111418;--card:#1b2027;--tx:#e8ecf1;--mut:#97a1ae;--bd:#2b323b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pr);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:linear-gradient(90deg,var(--pr),var(--pr2));color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;line-height:1.1}.logo i{background:#fff;color:var(--pr);border-radius:10px;width:38px;height:38px;display:grid;place-items:center;font-style:normal;font-weight:800}
+.logo small{display:block;font-weight:400;opacity:.9;font-size:11px}
+.sr{flex:1;min-width:200px;display:flex;background:#fff;border-radius:8px;overflow:hidden}.sr input{flex:1;border:0;padding:10px 12px;font:inherit;outline:0;color:#1c2430;background:#fff}
+.hb{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer;position:relative}
+.hb b{position:absolute;top:-6px;right:-6px;background:#fff;color:var(--pr);border-radius:99px;font-size:11px;padding:0 6px}
+main{max-width:1180px;margin:0 auto;padding:14px 12px 40px}
+.hero{background:linear-gradient(120deg,#1e3a8a,#2563eb 55%,#38bdf8);color:#fff;border-radius:14px;padding:26px 22px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hero h1{margin:0 0 6px;font-size:clamp(20px,4vw,30px)}.hero p{margin:0;opacity:.9}.hero span{font-size:64px}
+.sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}.sv div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}.chip{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:7px 14px;cursor:pointer;font:inherit}.chip.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:8px 0}select,input,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;width:100%}.bar select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;overflow:hidden;cursor:pointer;transition:.15s}.card:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,.12);border-color:var(--pr)}
+.im{position:relative;aspect-ratio:1;background:linear-gradient(135deg,#e0ecff,#f6e7ff);display:grid;place-items:center;font-size:64px}.im img{width:100%;height:100%;object-fit:cover}
+.bd,.so{position:absolute;top:0;font-style:normal;font-size:12px;font-weight:700}.bd{right:0;background:#fde047;color:#b91c1c;padding:3px 6px;border-radius:0 0 0 8px}.so{left:0;right:0;top:auto;bottom:0;background:rgba(0,0,0,.6);color:#fff;text-align:center;padding:3px}
+.cb{padding:9px 10px}.cb h3{margin:0 0 6px;font-size:13.5px;font-weight:500;height:38px;overflow:hidden;line-height:1.4}.pr{color:var(--pr);font-weight:700}.pr s{color:var(--mut);font-weight:400;font-size:12px;margin-left:6px}.mt{color:var(--mut);font-size:12px;margin-top:3px}
+.mut{color:var(--mut)}.btn{background:var(--pr);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}.btn.o{background:transparent;color:var(--pr);border:1px solid var(--pr)}.btn.g{background:var(--bd);color:var(--tx)}.btn.sm{padding:5px 10px;font-size:13px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:12px}#modal.open{display:flex}
+.mb{background:var(--card);border-radius:14px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:18px;position:relative}.x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--mut)}
+.dt{display:grid;grid-template-columns:1fr 1fr;gap:18px}.dt .im{border-radius:10px;font-size:110px}@media(max-width:620px){.dt{grid-template-columns:1fr}}
+.q{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--bd);border-radius:8px;padding:2px 10px}.q button{border:0;background:none;font-size:18px;cursor:pointer;color:var(--tx)}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--card);z-index:40;transform:translateX(105%);transition:.25s;overflow:auto;padding:14px;box-shadow:-6px 0 24px rgba(0,0,0,.25)}#drawer.open{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:18px}.dh button{border:0;background:none;font-size:20px;cursor:pointer;color:var(--tx)}
+.ci{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--bd);padding:8px 0}.ci .im{width:56px;height:56px;aspect-ratio:auto;font-size:28px;border-radius:8px;flex:none;overflow:hidden}.ci div:nth-child(2){flex:1;font-size:13px}
+.f{display:grid;gap:8px;margin-top:12px}.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}.st div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px}.st b{display:block;font-size:22px;color:var(--pr)}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--bd);border-radius:10px}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);font-size:13.5px}.tn{width:40px;height:40px;border-radius:6px;display:grid;place-items:center;background:#e0ecff;font-size:22px;overflow:hidden}.tn img{width:100%;height:100%;object-fit:cover}
+.oc{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:10px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:20px 12px}footer a{color:var(--pr)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1c2430;color:#fff;padding:10px 18px;border-radius:99px;z-index:60;display:none;font-size:14px}
+</style></head><body>
+<header><div class="logo" onclick="go('shop')"><i>GN</i><div>Gia Nguyễn<small>TM-DV · Camera · Máy tính</small></div></div>
+<div class="sr"><input id="qs" placeholder="Tìm camera, RAM, SSD, laptop…" oninput="q=this.value;view='shop';render()"></div>
+<button class="hb" id="ab" onclick="acctBtn()">👤 Đăng nhập</button><button class="hb" onclick="openCart()">🛒 Giỏ hàng<b id="cc">0</b></button></header>
+<main id="main"></main>
+<footer>© Công ty TNHH TM-DV Gia Nguyễn · Camera · Máy tính · Laptop · Máy in · Photocopy · Server<br><a href="https://www.facebook.com/Camera.MayTinh.laptop.MayIn.Photocopy.server" target="_blank" rel="noopener">Facebook của chúng tôi</a></footer>
+<div id="modal" onclick="if(event.target==this)closeM()"></div><div id="drawer"></div><div id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const CATS=['Camera','Đầu ghi - Phụ kiện','CPU','Mainboard','RAM','SSD - HDD','Card đồ họa','Laptop','Máy in'],CI=['📹','📼','🧠','🔌','💾','💽','🎮','💻','🖨️'];
+const ST=['Mới','Đang giao','Hoàn thành','Đã hủy'],K='gn_shop_v1';
+const SEED=[
+{id:1,name:'Camera IP Wifi 2K xoay 360° đàm thoại 2 chiều',cat:'Camera',brand:'Imou',price:690000,old:890000,stock:40,sold:1280,rating:4.8,emoji:'📹',desc:'Độ phân giải 2K, theo dõi chuyển động, hồng ngoại ban đêm, hỗ trợ thẻ nhớ.'},
+{id:2,name:'Camera Hikvision ngoài trời 4MP chống nước IP67',cat:'Camera',brand:'Hikvision',price:1150000,old:1390000,stock:25,sold:640,rating:4.7,emoji:'📷',desc:'Thân kim loại, chuẩn chống nước IP67, tầm nhìn đêm 30m.'},
+{id:3,name:'Bộ 4 camera Dahua 2MP + đầu ghi 4 kênh + HDD 1TB',cat:'Camera',brand:'Dahua',price:5290000,old:6200000,stock:10,sold:210,rating:4.9,emoji:'📹',desc:'Trọn bộ lắp đặt cho cửa hàng, gia đình. Xem từ xa qua điện thoại.'},
+{id:4,name:'Đầu ghi hình 8 kênh H.265+ hỗ trợ 1 ổ cứng',cat:'Đầu ghi - Phụ kiện',brand:'Hikvision',price:1790000,old:2100000,stock:18,sold:330,rating:4.6,emoji:'📼',desc:'Nén H.265+, hỗ trợ camera tới 5MP, xem qua Internet.'},
+{id:5,name:'CPU Intel Core i5-12400F 6 nhân 12 luồng',cat:'CPU',brand:'Intel',price:3090000,old:3590000,stock:15,sold:520,rating:4.9,emoji:'🧠',desc:'Socket LGA1700, xung tối đa 4.4GHz, hiệu năng/giá rất tốt.'},
+{id:6,name:'Mainboard B660M socket LGA1700 DDR4',cat:'Mainboard',brand:'ASUS',price:2390000,old:2690000,stock:12,sold:260,rating:4.7,emoji:'🔌',desc:'Khe M.2 NVMe, hỗ trợ DDR4, bảo hành chính hãng 36 tháng.'},
+{id:7,name:'RAM Kingston Fury 16GB DDR4 3200MHz',cat:'RAM',brand:'Kingston',price:790000,old:990000,stock:60,sold:1900,rating:4.8,emoji:'💾',desc:'Tản nhiệt nhôm, tương thích rộng, bảo hành trọn đời.'},
+{id:8,name:'SSD Samsung 980 NVMe M.2 500GB',cat:'SSD - HDD',brand:'Samsung',price:1090000,old:1350000,stock:35,sold:870,rating:4.9,emoji:'💽',desc:'Đọc tới 3500MB/s, khởi động máy chỉ vài giây.'},
+{id:9,name:'Card đồ họa RTX 4060 8GB GDDR6 2 quạt',cat:'Card đồ họa',brand:'MSI',price:8190000,old:8990000,stock:6,sold:150,rating:4.8,emoji:'🎮',desc:'Chiến game 1080p/1440p mượt, hỗ trợ DLSS 3.'},
+{id:10,name:'Laptop văn phòng 15.6" i5 RAM 16GB SSD 512GB',cat:'Laptop',brand:'HP',price:13990000,old:15500000,stock:8,sold:95,rating:4.7,emoji:'💻',desc:'Mỏng nhẹ, pin 8 giờ, cài sẵn Windows bản quyền.'},
+{id:11,name:'Máy in Canon LBP 2900 đen trắng',cat:'Máy in',brand:'Canon',price:2890000,old:3200000,stock:20,sold:710,rating:4.8,emoji:'🖨️',desc:'In laser nhanh, bền bỉ cho văn phòng, hộp mực 12A.'},
+{id:12,name:'Ổ cứng HDD 2TB chuyên dụng camera 24/7',cat:'SSD - HDD',brand:'WD',price:1890000,old:2150000,stock:4,sold:420,rating:4.6,emoji:'💽',desc:'Thiết kế chạy liên tục, tối ưu ghi hình giám sát.'}];
+let S=(()=>{try{const r=localStorage.getItem(K);if(r)return JSON.parse(r)}catch(e){}return{products:SEED,orders:[],cart:{}}})();
+let q='',cat=-1,sort='pop',view='shop',tab='dash',qty=1,tmpImg='',pf=0;
+const hs=s=>{let a=3735928559,b=1103547991;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
+if(!S.users)S.users=[];if(!S.users.some(u=>u.user=='admin'))S.users.push({user:'admin',pass:hs('admin123'),name:'Quản trị viên',role:'admin'});
+const meU=()=>S.users.find(u=>u.user==S.me),isAd=()=>meU()?.role=='admin';
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Không lưu được dữ liệu (ảnh quá lớn?)')}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('vi-VN')+'₫',dc=p=>p.old>p.price?Math.round((1-p.price/p.old)*100):0,fp=id=>S.products.find(x=>x.id==id);
+const img=p=>p.img?`<img src="${esc(p.img)}" alt="">`:`<span>${esc(p.emoji||'📦')}</span>`;
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2400)}
+function showM(h){$('modal').innerHTML=`<div class="mb"><button class="x" onclick="closeM()">✕</button>${h}</div>`;$('modal').classList.add('open')}
+const closeM=()=>$('modal').classList.remove('open');
+function go(v){view=v;cat=-1;q='';$('qs').value='';render();scrollTo(0,0)}
+function list(){let L=S.products.filter(p=>(cat<0||p.cat==CATS[cat])&&(p.name+' '+p.brand).toLowerCase().includes(q.toLowerCase()));
+ sort=='lo'?L.sort((a,b)=>a.price-b.price):sort=='hi'?L.sort((a,b)=>b.price-a.price):sort=='new'?L.sort((a,b)=>b.id-a.id):L.sort((a,b)=>b.sold-a.sold);return L}
+const card=p=>`<article class="card" onclick="openP(${p.id})"><div class="im">${img(p)}${dc(p)?`<i class="bd">-${dc(p)}%</i>`:''}${p.stock<=0?'<i class="so">Hết hàng</i>':''}</div><div class="cb"><h3>${esc(p.name)}</h3><div class="pr">${fmt(p.price)}${p.old>p.price?`<s>${fmt(p.old)}</s>`:''}</div><div class="mt">★ ${esc(p.rating)} · Đã bán ${esc(p.sold)}</div></div></article>`;
+function shop(){const L=list();return `<section class="hero"><div><h1>Camera · Máy tính · Linh kiện chính hãng</h1><p>Giá tốt mỗi ngày – bảo hành rõ ràng – lắp đặt tận nơi.</p></div><span>🖥️📹</span></section>
+<div class="sv"><div>🚚 Giao hàng nhanh</div><div>🛡️ Bảo hành chính hãng</div><div>🔧 Hỗ trợ lắp đặt</div><div>💳 COD / Chuyển khoản</div></div>
+<div class="chips"><button class="chip ${cat<0?'on':''}" onclick="cat=-1;render()">🛍️ Tất cả</button>${CATS.map((c,i)=>`<button class="chip ${cat==i?'on':''}" onclick="cat=${i};render()">${CI[i]} ${c}</button>`).join('')}</div>
+<div class="bar"><b>${L.length} sản phẩm</b><select onchange="sort=this.value;render()">${[['pop','Bán chạy'],['new','Mới nhất'],['lo','Giá thấp → cao'],['hi','Giá cao → thấp']].map(o=>`<option value="${o[0]}" ${sort==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
+<div class="grid">${L.map(card).join('')||'<p class="mut">Không tìm thấy sản phẩm phù hợp.</p>'}</div>`}
+function openP(id){const p=fp(id);qty=1;showM(`<div class="dt"><div class="im">${img(p)}</div><div><h2 style="margin:0 0 6px">${esc(p.name)}</h2><div class="mut">Thương hiệu: ${esc(p.brand)} · ${esc(p.cat)}</div><div class="mt">★ ${esc(p.rating)} · Đã bán ${esc(p.sold)}</div>
+<div class="pr" style="font-size:26px;margin:10px 0">${fmt(p.price)}${p.old>p.price?`<s>${fmt(p.old)}</s> <i class="bd" style="position:static;border-radius:4px">-${dc(p)}%</i>`:''}</div><p>${esc(p.desc)}</p><p class="mut">Còn ${p.stock} sản phẩm</p>
+${p.stock>0?`<div class="q"><button onclick="qd(-1,${p.id})">−</button><b id="qv">1</b><button onclick="qd(1,${p.id})">+</button></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn o" onclick="add(${p.id},0)">Thêm vào giỏ</button><button class="btn" onclick="add(${p.id},1)">Mua ngay</button></div>`:'<b style="color:var(--pr)">Tạm hết hàng</b>'}</div></div>`)}
+function qd(d,id){qty=Math.max(1,Math.min(fp(id).stock,qty+d));$('qv').textContent=qty}
+function add(id,buy){const p=fp(id);S.cart[id]=Math.min(p.stock,(S.cart[id]||0)+qty);save();updC();closeM();buy?openCart():toast('Đã thêm vào giỏ hàng')}
+function updC(){$('cc').textContent=Object.values(S.cart).reduce((a,b)=>a+b,0)}
+function openCart(){const it=Object.entries(S.cart).map(([id,n])=>({p:fp(id),n})).filter(x=>x.p),tot=it.reduce((s,x)=>s+x.p.price*x.n,0);
+ $('drawer').innerHTML=`<div class="dh"><b>🛒 Giỏ hàng</b><button onclick="$('drawer').classList.remove('open')">✕</button></div>`+(it.length?it.map(x=>`<div class="ci"><div class="im">${img(x.p)}</div><div>${esc(x.p.name)}<div class="pr">${fmt(x.p.price)}</div></div><div class="q"><button onclick="cq(${x.p.id},-1)">−</button><b>${x.n}</b><button onclick="cq(${x.p.id},1)">+</button></div></div>`).join('')+
+ `<div style="display:flex;justify-content:space-between;margin:12px 0;font-size:18px"><span>Tổng cộng</span><b class="pr">${fmt(tot)}</b></div>${co()}`:'<p class="mut">Giỏ hàng đang trống.</p>');$('drawer').classList.add('open')}
+function cq(id,d){const n=(S.cart[id]||0)+d,p=fp(id);if(n<=0)delete S.cart[id];else S.cart[id]=Math.min(n,p.stock);save();updC();openCart()}
+function order(){if(!meU())return authM('in');const n=$('cn').value.trim(),ph=$('cp').value.trim(),a=$('ca').value.trim();if(!n||ph.replace(/\D/g,'').length<9||!a)return toast('Vui lòng nhập đủ họ tên, SĐT và địa chỉ');
+ const items=Object.entries(S.cart).map(([id,c])=>({id:+id,name:fp(id).name,price:fp(id).price,n:c}));if(!items.length)return;
+ const o={id:'GN'+String(Date.now()).slice(-7),date:new Date().toLocaleString('vi-VN'),name:n,phone:ph,addr:a,pay:$('cy').value,items,total:items.reduce((s,x)=>s+x.price*x.n,0),status:'Mới',user:S.me};
+ items.forEach(x=>{const p=fp(x.id);p.stock-=x.n;p.sold+=x.n});S.orders.unshift(o);S.cart={};save();updC();$('drawer').classList.remove('open');
+ showM(`<h2>✅ Đặt hàng thành công</h2><p>Mã đơn: <b>${o.id}</b> · Tổng: <b class="pr">${fmt(o.total)}</b></p><p>Gia Nguyễn sẽ liên hệ ${esc(ph)} để xác nhận đơn hàng. Cảm ơn bạn!</p><button class="btn" onclick="closeM();render()">Tiếp tục mua sắm</button>`)}
+function acctBtn(){const u=meU();if(!u)return authM('in');const mine=S.orders.filter(o=>o.user==u.user);
+ showM(`<h2>👤 ${esc(u.name)}</h2><p class="mut">Tài khoản: ${esc(u.user)}${u.phone?' · '+esc(u.phone):''}</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${u.role=='admin'?`<button class="btn" onclick="closeM();view='admin';render()">⚙️ Quản trị</button>`:''}<button class="btn g" onclick="closeM();view='shop';render()">🏬 Cửa hàng</button><button class="btn o" onclick="logout()">Đăng xuất</button></div>`+(u.role=='admin'?'':`<h3>Đơn hàng của tôi</h3>`+(mine.map(o=>`<div class="oc"><b>${o.id}</b> · ${esc(o.date)} · <i>${esc(o.status)}</i><div>${o.items.map(i=>esc(i.name)+' × '+i.n).join('<br>')}</div><b class="pr">${fmt(o.total)}</b></div>`).join('')||'<p class="mut">Chưa có đơn hàng.</p>')))}
+function authM(m,msg){showM(`<div class="tabs"><button class="chip ${m=='in'?'on':''}" onclick="authM('in')">Đăng nhập</button><button class="chip ${m=='up'?'on':''}" onclick="authM('up')">Đăng ký tài khoản</button></div>`+(m=='in'?`<div class="f"><p class="mut" style="margin:0">Đăng nhập để mua sắm và theo dõi đơn hàng.</p><input id="lu" placeholder="Tên đăng nhập" autocomplete="username"><input id="lp" type="password" placeholder="Mật khẩu" autocomplete="current-password" onkeydown="if(event.key=='Enter')login()"><button class="btn" onclick="login()">Đăng nhập</button><p class="mut" style="margin:0;text-align:center">Chưa có tài khoản? <a href="#" style="color:var(--pr)" onclick="authM('up');return false">Đăng ký ngay</a></p></div>`:`<div class="f"><input id="rn" placeholder="Họ và tên"><input id="rp" type="tel" placeholder="Số điện thoại"><input id="ra" placeholder="Địa chỉ nhận hàng (không bắt buộc)"><input id="ru" placeholder="Tên đăng nhập (chữ thường, số, không dấu)" autocomplete="username"><input id="rw" type="password" placeholder="Mật khẩu (tối thiểu 6 ký tự)" autocomplete="new-password"><input id="rw2" type="password" placeholder="Nhập lại mật khẩu" autocomplete="new-password"><button class="btn" onclick="reg()">Đăng ký</button></div>`))}
+function login(){const u=S.users.find(x=>x.user==$('lu').value.trim().toLowerCase());if(!u||u.pass!=hs($('lp').value))return toast('Sai tên đăng nhập hoặc mật khẩu');S.me=u.user;save();closeM();view=u.role=='admin'?'admin':'shop';render();toast('Xin chào '+u.name)}
+function reg(){const g=i=>$(i).value.trim(),u=g('ru').toLowerCase();
+ if(!g('rn')||g('rp').replace(/\D/g,'').length<9)return toast('Nhập họ tên và số điện thoại hợp lệ');
+ if(!/^[a-z0-9_.]{3,20}$/.test(u))return toast('Tên đăng nhập 3-20 ký tự: chữ thường, số, _ hoặc .');
+ if($('rw').value.length<6)return toast('Mật khẩu tối thiểu 6 ký tự');if($('rw').value!=$('rw2').value)return toast('Mật khẩu nhập lại không khớp');
+ if(S.users.some(x=>x.user==u))return toast('Tên đăng nhập đã tồn tại');
+ S.users.push({user:u,pass:hs($('rw').value),name:g('rn'),phone:g('rp'),addr:g('ra'),role:'customer'});S.me=u;save();closeM();render();toast('Đăng ký thành công!')}
+function logout(){S.me='';save();closeM();view='shop';render()}
+function co(){const u=meU();if(!u)return `<div class="f"><p class="mut" style="margin:0">Vui lòng đăng nhập hoặc đăng ký để đặt hàng.</p><button class="btn" onclick="$('drawer').classList.remove('open');authM('in')">Đăng nhập</button><button class="btn o" onclick="$('drawer').classList.remove('open');authM('up')">Đăng ký tài khoản</button></div>`;
+ return `<div class="f"><input id="cn" placeholder="Họ và tên" value="${esc(u.name)}"><input id="cp" type="tel" placeholder="Số điện thoại" value="${esc(u.phone||'')}"><textarea id="ca" rows="2" placeholder="Địa chỉ nhận hàng">${esc(u.addr||'')}</textarea><select id="cy"><option>Thanh toán khi nhận hàng (COD)</option><option>Chuyển khoản ngân hàng</option></select><button class="btn" onclick="order()">Đặt hàng</button></div>`}
+function adm(){const rev=S.orders.filter(o=>o.status!='Đã hủy').reduce((s,o)=>s+o.total,0);
+ const T=[['dash','📊 Tổng quan'],['prod','📦 Sản phẩm'],['ord','🧾 Đơn hàng'],['usr','👥 Khách hàng']];
+ let h=`<div class="tabs">${T.map(t=>`<button class="chip ${tab==t[0]?'on':''}" onclick="tab='${t[0]}';render()">${t[1]}</button>`).join('')}<button class="chip" onclick="logout()">Đăng xuất</button></div>`;
+ if(tab=='dash')h+=`<div class="st"><div>Doanh thu<b>${fmt(rev)}</b></div><div>Số đơn hàng<b>${S.orders.length}</b></div><div>Sản phẩm<b>${S.products.length}</b></div><div>Sắp hết hàng (≤5)<b>${S.products.filter(p=>p.stock<=5).length}</b></div></div><p class="mut">Dữ liệu được lưu trong trình duyệt này. Vào tab Sản phẩm để thêm/sửa/xóa, tab Đơn hàng để cập nhật trạng thái.</p><button class="btn g" onclick="if(confirm('Khôi phục dữ liệu mẫu và xóa mọi thay đổi?')){S={products:SEED,orders:[],cart:{},users:S.users,me:S.me};save();updC();render()}">Khôi phục dữ liệu mẫu</button>`;
+ if(tab=='prod')h+=`<p><button class="btn" onclick="editP(0)">+ Thêm sản phẩm</button></p><div class="tw"><table><tr><th></th><th>Tên</th><th>Danh mục</th><th>Giá</th><th>Kho</th><th></th></tr>${S.products.map(p=>`<tr><td><div class="tn">${img(p)}</div></td><td>${esc(p.name)}</td><td>${esc(p.cat)}</td><td>${fmt(p.price)}</td><td>${p.stock}</td><td><button class="btn sm g" onclick="editP(${p.id})">Sửa</button> <button class="btn sm o" onclick="delP(${p.id})">Xóa</button></td></tr>`).join('')}</table></div>`;
+ if(tab=='ord')h+=S.orders.map(o=>`<div class="oc"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${o.id}</b><span class="mut">${esc(o.date)}</span><select style="width:auto" onchange="ost('${o.id}',this.value)">${ST.map(s=>`<option ${o.status==s?'selected':''}>${s}</option>`).join('')}</select></div><div>${esc(o.name)} · ${esc(o.phone)}</div><div class="mut">${esc(o.addr)} · ${esc(o.pay)}</div><ul style="margin:6px 0">${o.items.map(i=>`<li>${esc(i.name)} × ${i.n}</li>`).join('')}</ul><b class="pr">${fmt(o.total)}</b></div>`).join('')||'<p class="mut">Chưa có đơn hàng.</p>';
+ if(tab=='usr')h+=`<div class="tw"><table><tr><th>Họ tên</th><th>Tài khoản</th><th>SĐT</th><th>Vai trò</th><th>Số đơn</th></tr>${S.users.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.user)}</td><td>${esc(u.phone||'')}</td><td>${u.role=='admin'?'Admin':'Khách hàng'}</td><td>${S.orders.filter(o=>o.user==u.user).length}</td></tr>`).join('')}</table></div>`;
+ return h}
+function ost(id,v){S.orders.find(o=>o.id==id).status=v;save();toast('Đã cập nhật trạng thái')}
+function delP(id){if(confirm('Xóa sản phẩm này?')){S.products=S.products.filter(p=>p.id!=id);delete S.cart[id];save();updC();render()}}
+function editP(id){pf=id;const p=id?fp(id):{name:'',cat:CATS[0],brand:'',price:'',old:'',stock:10,emoji:'📦',desc:'',img:''};tmpImg=p.img||'';
+ const I=(k,l,t)=>`<label>${l}<input id="f_${k}" type="${t||'text'}" value="${esc(p[k])}"></label>`;
+ showM(`<h2>${id?'Sửa':'Thêm'} sản phẩm</h2><div class="f">${I('name','Tên sản phẩm')}<label>Danh mục<select id="f_cat">${CATS.map(c=>`<option ${p.cat==c?'selected':''}>${c}</option>`).join('')}</select></label>${I('brand','Thương hiệu')}${I('price','Giá bán (₫)','number')}${I('old','Giá gốc (₫)','number')}${I('stock','Tồn kho','number')}${I('emoji','Biểu tượng (emoji)')}<label>Mô tả<textarea id="f_desc" rows="3">${esc(p.desc)}</textarea></label><label>Ảnh sản phẩm (tùy chọn)<input type="file" accept="image/*" onchange="upl(this)"></label><div class="tn" id="pv" style="width:80px;height:80px">${tmpImg?`<img src="${esc(tmpImg)}">`:''}</div><button class="btn" onclick="saveP()">Lưu</button></div>`)}
+function upl(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);tmpImg=c.toDataURL('image/jpeg',.75);$('pv').innerHTML=`<img src="${tmpImg}">`};im.src=r.result};r.readAsDataURL(f)}
+function saveP(){const g=k=>$('f_'+k).value.trim(),n=g('name');if(!n||!(+g('price')>0))return toast('Nhập tên và giá bán hợp lệ');
+ const d={name:n,cat:g('cat'),brand:g('brand'),price:+g('price'),old:+g('old')||0,stock:Math.max(0,+g('stock')||0),emoji:g('emoji')||'📦',desc:g('desc'),img:tmpImg};
+ if(pf)Object.assign(fp(pf),d);else S.products.unshift({id:Date.now(),sold:0,rating:5,...d});save();closeM();render();toast('Đã lưu sản phẩm')}
+function render(){const u=meU();$('ab').textContent=u?'👤 '+u.name:'👤 Đăng nhập';$('main').innerHTML=view=='admin'&&isAd()?adm():shop()}
+render();updC();
+</script></body></html>
