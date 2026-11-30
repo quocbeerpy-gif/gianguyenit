@@ -101,7 +101,7 @@ const SEED=[
 {id:11,name:'Máy in Canon LBP 2900 đen trắng',cat:'Máy in',brand:'Canon',price:2890000,old:3200000,stock:20,sold:710,rating:4.8,emoji:'🖨️',desc:'In laser nhanh, bền bỉ cho văn phòng, hộp mực 12A.'},
 {id:12,name:'Ổ cứng HDD 2TB chuyên dụng camera 24/7',cat:'SSD - HDD',brand:'WD',price:1890000,old:2150000,stock:4,sold:420,rating:4.6,emoji:'💽',desc:'Thiết kế chạy liên tục, tối ưu ghi hình giám sát.'}];
 const ADMIN='admin',DOM='@gianguyen.local';
-let S={products:[],orders:[],users:[],pol:[],cart:(()=>{try{return JSON.parse(localStorage.getItem(K)).cart||{}}catch(e){return{}}})(),me:null,ad:false,ready:false,err:''};
+let S={products:[],orders:[],users:[],pol:[],cart:{},me:null,ad:false,ready:false,err:''};
 let q='',cat=-1,sort='pop',view='shop',tab='dash',qty=1,tmpImg='',pf=0;
 const POL=[
 {icon:'🚚',title:'Giao hàng nhanh',body:'Giao hàng nhanh trong ngày tại TP Tuy Hòa và khu vực lân cận.\nCác tỉnh khác giao qua đơn vị vận chuyển, nhận hàng sau 2–4 ngày.\nKhách được kiểm tra hàng khi nhận.'},
@@ -110,7 +110,7 @@ const POL=[
 {icon:'💳',title:'COD / Chuyển khoản',body:'Thanh toán khi nhận hàng (COD) hoặc chuyển khoản ngân hàng.\nVới chuyển khoản, nhân viên sẽ liên hệ xác nhận sau khi bạn đặt hàng.'}];
 S.pol=JSON.parse(JSON.stringify(POL));
 const meU=()=>S.me,isAd=()=>!!S.ad;
-const save=()=>{try{localStorage.setItem(K,JSON.stringify({cart:S.cart}))}catch(e){}};
+const save=()=>{if(S.me&&db)db.doc('carts/'+S.me.uid).set({items:S.cart,ts:Date.now()}).catch(e=>console.error(e))};try{localStorage.removeItem(K)}catch(e){}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n||0).toLocaleString('vi-VN')+'₫',dc=p=>p.old>p.price?Math.round((1-p.price/p.old)*100):0,fp=id=>S.products.find(x=>x.id==id);
 const img=p=>p.img?`<img src="${esc(p.img)}" alt="">`:`<span>${esc(p.emoji||'📦')}</span>`;
@@ -154,7 +154,7 @@ async function reg(){if(!au)return toast('Chưa kết nối được Firebase');
  if(!/^[a-z0-9_.]{3,20}$/.test(u))return toast('Tên đăng nhập 3-20 ký tự: chữ thường, số, _ hoặc .');
  if($('rw').value.length<6)return toast('Mật khẩu tối thiểu 6 ký tự');if($('rw').value!=$('rw2').value)return toast('Mật khẩu nhập lại không khớp');
  try{const c=await au.createUserWithEmailAndPassword(u+DOM,$('rw').value);await db.doc('users/'+c.user.uid).set({user:u,name:g('rn'),phone:g('rp'),addr:g('ra'),created:Date.now()});await setMe(c.user);closeM();view=u==ADMIN?'admin':'shop';render();toast('Đăng ký thành công!')}catch(e){toast(authErr(e))}}
-async function logout(){closeM();try{await au.signOut()}catch(e){}view='shop';render()}
+async function logout(){closeM();S.cart={};updC();$('drawer').classList.remove('open');try{await au.signOut()}catch(e){}view='shop';render()}
 function co(){const u=meU();if(!u)return `<div class="f"><p class="mut" style="margin:0">Vui lòng đăng nhập hoặc đăng ký để đặt hàng.</p><button class="btn" onclick="$('drawer').classList.remove('open');authM('in')">Đăng nhập</button><button class="btn o" onclick="$('drawer').classList.remove('open');authM('up')">Đăng ký tài khoản</button></div>`;
  return `<div class="f"><input id="cn" placeholder="Họ và tên" value="${esc(u.name)}"><input id="cp" type="tel" placeholder="Số điện thoại" value="${esc(u.phone||'')}"><textarea id="ca" rows="2" placeholder="Địa chỉ nhận hàng">${esc(u.addr||'')}</textarea><select id="cy"><option>Thanh toán khi nhận hàng (COD)</option><option>Chuyển khoản ngân hàng</option></select><button class="btn" onclick="order()">Đặt hàng</button></div>`}
 function adm(){const rev=S.orders.filter(o=>o.status!='Đã hủy').reduce((s,o)=>s+o.total,0);
@@ -181,16 +181,17 @@ async function saveP(){const g=k=>$('f_'+k).value.trim(),n=g('name');if(!n||!(+g
 function render(){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&$('main').contains(a))return;const u=meU();$('ab').textContent=u?'👤 '+u.name:'👤 Đăng nhập';$('main').innerHTML=view=='admin'&&isAd()?adm():shop()}
 document.addEventListener('click',e=>{const b=e.target.closest('.btn,.chip,.q button');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),x=document.createElement('span');x.className='rp';x.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(x);setTimeout(()=>x.remove(),600)});
 const firebaseConfig={apiKey:"AIzaSyBs3YjE6np5N7qQGgE5LkdzJbKYm7APohE",authDomain:"gianguyenit.firebaseapp.com",projectId:"gianguyenit",storageBucket:"gianguyenit.firebasestorage.app",messagingSenderId:"484511583150",appId:"1:484511583150:web:74b86099377e163697163f",measurementId:"G-WV98DESF8V"};
-let db=null,au=null,UN=[];
+let db=null,au=null,UN=[],CU=null;
 try{firebase.initializeApp(firebaseConfig);db=firebase.firestore();au=firebase.auth()}catch(e){console.error(e)}
 const fbMsg=e=>e&&e.code=='permission-denied'?'Firebase từ chối quyền truy cập – cần cập nhật Firestore Rules':e&&e.code=='unavailable'?'Mất kết nối tới Firebase':(e&&e.message)||'Lỗi Firebase';
 const authErr=e=>({'auth/invalid-credential':'Sai tên đăng nhập hoặc mật khẩu','auth/wrong-password':'Sai tên đăng nhập hoặc mật khẩu','auth/user-not-found':'Sai tên đăng nhập hoặc mật khẩu','auth/email-already-in-use':'Tên đăng nhập đã tồn tại','auth/operation-not-allowed':'Chưa bật đăng nhập Email/Password trong Firebase Authentication','auth/network-request-failed':'Lỗi mạng, vui lòng thử lại','auth/too-many-requests':'Thử quá nhiều lần, vui lòng đợi một lúc'})[e&&e.code]||fbMsg(e);
 function fbErr(e){console.error(e);S.ready=true;S.err=fbMsg(e);render()}
 async function setMe(u){UN.forEach(f=>f());UN=[];
- if(!u){S.me=null;S.ad=false;S.orders=[];S.users=[];render();return}
+ if(!u){S.me=null;S.ad=false;S.orders=[];S.users=[];CU=null;S.cart={};updC();$('drawer').classList.remove('open');render();return}
  const ad=(u.email||'').toLowerCase()==ADMIN+DOM,un=(u.email||'').split('@')[0];let pr={};
  try{const d=await db.doc('users/'+u.uid).get();if(d.exists)pr=d.data()}catch(e){}
  S.me={uid:u.uid,user:un,name:pr.name||(ad?'Quản trị viên':un),phone:pr.phone||'',addr:pr.addr||'',role:ad?'admin':'customer'};S.ad=ad;
+ if(CU!=u.uid){CU=u.uid;try{const d=await db.doc('carts/'+u.uid).get(),st=d.exists?(d.data().items||{}):{};Object.entries(S.cart).forEach(([id,n])=>st[id]=(st[id]||0)+n);S.cart=st;if(Object.keys(st).length)save();updC()}catch(e){console.error(e)}}
  const oq=ad?db.collection('orders'):db.collection('orders').where('uid','==',u.uid);
  UN.push(oq.onSnapshot(sn=>{S.orders=sn.docs.map(d=>d.data()).sort((a,b)=>b.ts-a.ts);render()},fbErr));
  if(ad)UN.push(db.collection('users').onSnapshot(sn=>{S.users=sn.docs.map(d=>({...d.data(),uid:d.id}));render()},fbErr));
